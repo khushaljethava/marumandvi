@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1d3a">
+<meta name="description" content="Walk the real streets of Mandvi, Kutch. Fly kites, find golden dabelis, ride a camel on the beach.">
+<title>People of Mandvi</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪁</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
+</head>
+<body>
+<!-- Start screen: the 3D city flies by behind it while data loads -->
+<section id="start">
+  <div class="card">
+    <div class="tag" id="tagline"></div>
+    <h1 id="cityName">MANDVI</h1>
+    <p class="sub" id="sub"></p>
+    <div class="load"><i id="loadbar"></i></div>
+    <p class="loadtext" id="loadtext">Loading…</p>
+
+    <form id="newPlayer" hidden>
+      <label for="pname">What should Mandvi call you?</label>
+      <div class="row-in"><input id="pname" maxlength="24" autocomplete="nickname" placeholder="Your name" required>
+        <button class="primary" id="go">Play</button></div>
+      <p class="err" id="perr"></p>
+    </form>
+    <div id="returning" hidden>
+      <button class="primary big" id="continue">Continue</button>
+      <button class="link" id="notme">Not you? Start as a new player</button>
+    </div>
+
+    <ul class="how">
+      <li><b>🪁</b> Collect kites, bandhani &amp; golden dabelis</li>
+      <li><b>🛵</b> Earn coins, unlock a scooter, camel, chhakdo &amp; boat</li>
+      <li><b>🐄</b> Feed the cows, pet the dogs &amp; cats</li>
+    </ul>
+    <p class="keys key-only"><kbd>WASD</kbd> move · <kbd>Shift</kbd> run · drag to look · <kbd>E</kbd> pet · <kbd>G</kbd> garage · <kbd>C</kbd> bag · <kbd>Esc</kbd> menu</p>
+    <p class="keys touch-only">Left stick to move · drag to look · pinch to zoom</p>
+  </div>
+  <footer id="credit"></footer>
+</section>
+
+<!-- HUD -->
+<div id="hud" hidden>
+  <div class="chip" id="info"></div>
+  <div class="chip" id="stats">
+    <div class="lvl"><span id="lvlNum">1</span></div>
+    <div class="xp"><div class="bar"><i id="xpbar"></i></div><small id="xptext"></small></div>
+    <div class="coins" id="coins">🪙 0</div>
+  </div>
+  <canvas id="map" width="180" height="180"></canvas>
+  <div class="chip" id="radar"></div>
+  <div class="chip" id="savestate"></div>
+  <button class="round" id="menuBtn" aria-label="Menu">☰</button>
+  <div class="chip" id="prompt" hidden></div>
+  <div id="toasts"></div>
+  <div id="levelup"><div class="confetti"></div><small>LEVEL UP</small><b></b><span></span></div>
+  <div id="joy"><i></i></div>
+  <div id="btns">
+    <button data-key="g" aria-label="Garage">🛵</button><button data-key="c" aria-label="Bag">🎒</button>
+    <button data-run aria-label="Run">🏃</button><button data-key="e" aria-label="Pet or feed">✋</button>
+  </div>
+</div>
+
+<div class="panel" id="garage"><header><h2>🛵 Garage</h2><button class="x" data-close aria-label="Close">✕</button></header><div id="garageList"></div></div>
+<div class="panel" id="bag"><header><h2>🎒 Your bag</h2><button class="x" data-close aria-label="Close">✕</button></header><div id="bagList"></div></div>
+<div class="panel" id="menu"><header><h2>⏸ Paused</h2><button class="x" data-close aria-label="Close">✕</button></header>
+  <p id="menuWho"></p>
+  <form class="row-in" id="renameForm"><input id="rname" maxlength="24" placeholder="Change your name" aria-label="New name"><button>Save</button></form>
+  <p class="err" id="rerr"></p>
+  <div class="stack">
+    <button class="primary" data-close>Resume</button>
+    <button id="dayBtn" title="Cycle sky: live, sunrise, day, sunset, night (T)">🕒 Live sky</button>
+    <button id="soundBtn" title="Town sounds on/off">🔊 Sound on</button>
+    <button id="switchBtn">Switch player</button>
+  </div>
+  <p class="fine" id="menuCredit"></p>
+</div>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

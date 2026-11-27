@@ -1,0 +1,23 @@
+{
+  "name": "people-of-mandvi",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "node --watch server/index.js & vite",
+    "build": "vite build",
+    "start": "node server/index.js",
+    "test": "node --test \"test/*.test.js\"",
+    "import:places": "node server/import-places.js",
+    "build:city": "uv run tools/build_city.py",
+    "build:models": "blender -b --factory-startup -P tools/models/build.py"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "vite": "^8.3.8"
+  }
+}

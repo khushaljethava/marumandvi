@@ -1,0 +1,12 @@
+services:
+  app:
+    build: .
+    image: people-of-mandvi
+    ports:
+      - "${PORT:-3000}:3000"
+    volumes:
+      - game-data:/app/data   # SQLite lives here; survives rebuilds
+    restart: unless-stopped
+
+volumes:
+  game-data:
